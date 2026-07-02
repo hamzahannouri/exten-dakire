@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>إعدادات الأذكار</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", serif;
+      background: #f4f7f5; color: #1b3a2b;
+      max-width: 580px; margin: 40px auto; padding: 0 20px;
+    }
+    h1 { color: #198754; font-size: 24px; }
+    h2 { font-size: 17px; margin: 0 0 6px; }
+    .box {
+      background: #fff; border: 1px solid #e0e8e3; border-radius: 14px;
+      padding: 18px 22px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-weight: 500; }
+    input[type="number"] { width: 80px; padding: 8px; border: 1px solid #cdd; border-radius: 8px; font-size: 15px; }
+    input[type="time"] { padding: 7px; border: 1px solid #cdd; border-radius: 8px; font-size: 15px; }
+    .switch { transform: scale(1.3); accent-color: #198754; }
+    button {
+      background: #198754; color: #fff; border: none; border-radius: 10px;
+      padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px;
+    }
+    button:hover { background: #146c43; }
+    button.ghost { background: #e9f3ee; color: #146c43; margin-right: 8px; }
+    #status { color: #198754; font-weight: 600; margin-top: 12px; min-height: 20px; }
+    .hint { font-size: 13px; color: #6b7d72; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <h1>🕌 إعدادات الأذكار</h1>
+
+  <div class="box">
+    <h2>🌅 تذكير أذكار الصباح والمساء</h2>
+    <div class="row"><input type="checkbox" id="sabahEnabled" class="switch" /> فعّل تذكير الصباح فالساعة
+      <input type="time" id="sabahTime" />
+    </div>
+    <div class="row"><input type="checkbox" id="masaEnabled" class="switch" /> فعّل تذكير المساء فالساعة
+      <input type="time" id="masaTime" />
+    </div>
+    <div class="hint">منين يجيك الإشعار، كليكي عليه باش تحل لائحة الأذكار وتبدا تشيّك.</div>
+  </div>
+
+  <div class="box">
+    <h2>🕌 أوقات الصلاة</h2>
+    <div class="row"><input type="checkbox" id="prayerEnabled" class="switch" /> فعّل أوقات الصلاة</div>
+    <div class="row">المدينة <input type="text" id="city" placeholder="Casablanca" />
+      الدولة <input type="text" id="country" placeholder="Morocco" />
+    </div>
+    <div class="row"><input type="checkbox" id="linkPrayer" class="switch" /> اربط تذكير الصباح بالفجر والمساء بالعصر</div>
+    <div class="row hint">الصباح بعد الفجر بـ <input type="number" id="sabahOffset" min="0" max="180" style="width:64px" /> دقيقة
+      · المساء بعد العصر بـ <input type="number" id="masaOffset" min="0" max="180" style="width:64px" /> دقيقة</div>
+    <div class="hint">إلا فعّلتي الربط، تذكير الصباح/المساء كيتبع أوقات الصلاة ديال مدينتك تلقائيا.</div>
+  </div>
+
+  <div class="box">
+    <h2>🔊 الأذان</h2>
+    <div class="row"><input type="checkbox" id="adhanEnabled" class="switch" /> دقّ الأذان بالصوت فوقت كل صلاة</div>
+    <div class="row">النمط
+      <select id="adhanStyle">
+        <option value="auto">تلقائي (حسب البلد)</option>
+        <option value="azan1">الأذان ١</option>
+        <option value="azan3">الأذان ٢</option>
+        <option value="azan4">الأذان ٣</option>
+        <option value="azan5">الأذان ٤</option>
+        <option value="azan6">الأذان ٥</option>
+        <option value="azan7">الأذان ٦ (مغربي)</option>
+        <option value="azan8">الأذان ٧</option>
+      </select>
+      <button id="previewAdhan" class="ghost" style="margin:0">▶️ سمع</button>
+      <button id="stopAdhan" class="ghost" style="margin:0">⏹️ وقّف</button>
+    </div>
+    <div class="row">مستوى الصوت
+      <input type="range" id="adhanVolume" min="0" max="1" step="0.05" style="flex:1" />
+      <span id="volLabel">85%</span>
+    </div>
+    <div class="hint">التلقائي كيختار النمط حسب البلد ديالك. جرّب الأنماط وختار اللي عجبك.</div>
+  </div>
+
+  <div class="box">
+    <h2>🎲 إشعارات عشوائية (ذكر/دعاء/آية/حديث)</h2>
+    <div class="row"><input type="checkbox" id="randomEnabled" class="switch" /> فعّل الإشعارات العشوائية</div>
+    <div class="row">كل <input type="number" id="interval" min="1" max="1440" /> دقيقة</div>
+    <div class="row" style="flex-wrap:wrap">
+      <label><input type="checkbox" class="cat" value="ذكر" /> أذكار</label>
+      <label><input type="checkbox" class="cat" value="دعاء" /> أدعية</label>
+      <label><input type="checkbox" class="cat" value="آية" /> آيات</label>
+      <label><input type="checkbox" class="cat" value="حديث" /> أحاديث</label>
+    </div>
+  </div>
+
+  <button id="save">💾 حفظ</button>
+  <button id="test" class="ghost">🔔 جرّب إشعار</button>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

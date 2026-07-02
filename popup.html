@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- شريط علوي: streak + الصلاة القادمة -->
+  <div class="topline">
+    <span class="pill streak" id="streakPill">🔥 0</span>
+    <span class="pill" id="nextPrayerPill">🕌 —</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="sabah">🌅 الصباح</button>
+    <button class="tab" data-tab="masa">🌙 المساء</button>
+    <button class="tab" data-tab="random">🎲 ذكر</button>
+  </div>
+
+  <div id="progressWrap" class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-label" id="plabel">0/0</div>
+  </div>
+
+  <div id="list" class="list"></div>
+
+  <div id="randomView" class="card hidden">
+    <div class="badge" id="cat">ذكر</div>
+    <p class="rtext" id="text">…</p>
+    <div class="src" id="src"></div>
+    <button id="next" class="btn primary">ذكر آخر 🔄</button>
+  </div>
+
+  <div class="footer">
+    <button id="openFull" class="btn">⛶ صفحة كاملة</button>
+    <button id="settings" class="btn">⚙️</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="morning-evening.js"></script>
+  <script src="prayer-times.js"></script>
+  <script src="stats.js"></script>
+  <script src="checklist.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

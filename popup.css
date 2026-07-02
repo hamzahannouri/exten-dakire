@@ -1,0 +1,111 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 360px;
+  max-height: 560px;
+  overflow-y: auto;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", serif;
+  background: linear-gradient(160deg, #0f5132 0%, #198754 100%);
+  color: #fff;
+  padding: 12px;
+}
+
+.hidden { display: none !important; }
+
+/* شريط علوي */
+.topline { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.pill {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 700;
+}
+.pill.streak { background: #ffd54f; color: #4a3a00; }
+
+/* تبويبات */
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.tab {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background 0.15s;
+}
+.tab:hover { background: rgba(255, 255, 255, 0.22); }
+.tab.active { background: #ffd54f; color: #4a3a00; }
+
+/* شريط التقدّم */
+.progress-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.progress-bar { flex: 1; height: 9px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: #ffd54f; border-radius: 999px; transition: width 0.3s; }
+.progress-label { font-size: 12px; font-weight: 700; min-width: 38px; text-align: center; }
+
+/* لائحة الأذكار */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.dhikr-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 12px 10px 40px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+.dhikr-item:hover { background: rgba(255, 255, 255, 0.18); }
+.dhikr-item:active { transform: scale(0.99); }
+.dhikr-item.done { background: rgba(255, 213, 79, 0.18); border-color: #ffd54f; }
+
+.dhikr-item .check {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  color: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px;
+}
+.dhikr-item.done .check { background: #ffd54f; color: #4a3a00; }
+
+.counter {
+  display: inline-block;
+  background: #ffd54f; color: #4a3a00;
+  font-weight: 800; font-size: 11px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+}
+.dhikr-text { font-size: 15px; line-height: 1.8; font-weight: 600; }
+.dhikr-src { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+
+/* بطاقة الذكر العشوائي */
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 20px 18px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.badge { display: inline-block; background: #ffd54f; color: #4a3a00; font-weight: 700; font-size: 13px; padding: 3px 14px; border-radius: 999px; }
+.rtext { font-size: 19px; line-height: 1.9; font-weight: 600; }
+.src { font-size: 12px; opacity: 0.85; }
+
+/* أزرار */
+.footer { display: flex; gap: 8px; margin-top: 12px; }
+.btn {
+  flex: 1;
+  border: none; border-radius: 10px; padding: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  background: rgba(255, 255, 255, 0.15); color: #fff;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.28); }
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: #ffd54f; color: #4a3a00; margin-top: 6px; width: 100%; }
+#settings { flex: 0 0 48px; }

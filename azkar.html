@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أذكار الصباح والمساء</title>
+  <link rel="stylesheet" href="azkar.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h1>🕌 أذكاري</h1>
+    <button id="theme" class="icon-btn" title="الوضع الليلي/النهاري">🌙</button>
+  </div>
+
+  <!-- إحصائيات -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-emoji">🔥</div>
+      <div class="stat-num" id="streak">0</div>
+      <div class="stat-lbl">يوم متتالي</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-emoji">🏆</div>
+      <div class="stat-num" id="best">0</div>
+      <div class="stat-lbl">أحسن سلسلة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-emoji">✅</div>
+      <div class="stat-num" id="totalFull">0</div>
+      <div class="stat-lbl">أيام كاملة</div>
+    </div>
+    <div class="stat-card today">
+      <div class="stat-lbl">اليوم</div>
+      <div class="today-badges">
+        <span id="tSabah" class="tbadge">🌅</span>
+        <span id="tMasa" class="tbadge">🌙</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- أوقات الصلاة -->
+  <section class="prayer" id="prayerBox">
+    <div class="prayer-head">
+      <span>🕌 أوقات الصلاة <span id="prayerCity" class="muted"></span></span>
+      <span id="nextPrayer" class="next-pill"></span>
+    </div>
+    <div class="prayer-row" id="prayerRow"></div>
+  </section>
+
+  <!-- التبويبات -->
+  <div class="tabs">
+    <button class="tab active" data-period="sabah">🌅 الصباح</button>
+    <button class="tab" data-period="masa">🌙 المساء</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 80 80">
+        <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+        <circle class="ring-fg" id="ringFg" cx="40" cy="40" r="34"></circle>
+      </svg>
+      <div class="ring-text" id="ringText">0%</div>
+    </div>
+    <div class="progress-meta">
+      <div id="plabel" class="plabel">0 / 0</div>
+      <button class="reset" id="reset">↺ إعادة اليوم</button>
+    </div>
+  </div>
+
+  <main id="list" class="grid"></main>
+  <footer>صدقة جارية إن شاء الله 🤲</footer>
+
+  <script src="morning-evening.js"></script>
+  <script src="prayer-times.js"></script>
+  <script src="stats.js"></script>
+  <script src="checklist.js"></script>
+  <script src="azkar.js"></script>
+</body>
+</html>
